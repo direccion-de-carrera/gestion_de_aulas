@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar Aula</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🏛️ Sistema de Aulas</div>
+        <div class="menu">
+            <a href="{{ url_for('buscar') }}">🔍 Buscar Disponibilidad</a>
+            <a href="{{ url_for('reservar') }}" class="active">📅 Hacer Reserva</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>📅 Formulario Institucional de Reserva</h2>
+            <form method="POST" action="{{ url_for('reservar') }}">
+                <div class="grid-form">
+                    <div>
+                        <label>Número de Aula:</label>
+                        <input type="text" name="aula" value="{{ aula }}" placeholder="Ej: 305" required>
+                    </div>
+                    <div>
+                        <label>Fecha de Inicio:</label>
+                        <input type="date" name="fecha" value="{{ fecha }}" required>
+                    </div>
+                    <div>
+                        <label>Hora de Inicio:</label>
+                        <input type="time" name="hora_inicio" value="{{ hora_inicio }}" required>
+                    </div>
+                    <div>
+                        <label>Hora de Fin:</label>
+                        <input type="time" name="hora_fin" value="{{ hora_fin }}" required>
+                    </div>
+                    <div>
+                        <label>Tipo de Actividad:</label>
+                        <select name="actividad">
+                            <option value="Ayudantía">Ayudantía / Tutoría</option>
+                            <option value="Recuperación de Clase">Recuperación de Clase</option>
+                            <option value="Reunión de Docentes">Reunión de Docentes</option>
+                            <option value="Examen / Evaluación">Examen / Evaluación</option>
+                            <option value="Conferencia">Conferencia / Evento</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Duración del Periodo:</label>
+                        <select name="semanas">
+                            <option value="1">Solo por este día</option>
+                            <option value="2">Por 2 semanas consecutivas</option>
+                            <option value="4">Por 1 mes (4 semanas)</option>
+                            <option value="16">Semestral (Ciclo completo - 16 Semanas)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <label>Nombre del Responsable / Solicitante:</label>
+                    <input type="text" name="solicitante" placeholder="Ej: Prof. Carlos Martínez" required>
+                </div>
+                <button type="submit" class="btn-block btn-success">Confirmar y Bloquear Horario</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
