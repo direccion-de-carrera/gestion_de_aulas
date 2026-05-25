@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador de Aulas Libres</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🏛️ Sistema de Aulas</div>
+        <div class="menu">
+            <a href="{{ url_for('buscar') }}" class="active">🔍 Buscar Disponibilidad</a>
+            <a href="{{ url_for('reservar') }}">📅 Hacer Reserva</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card">
+            <h2>🔍 Encuentra tu Aula Ideal</h2>
+            <form method="POST" action="{{ url_for('buscar') }}">
+                <div class="grid-form">
+                    <div>
+                        <label>Fecha Requerida:</label>
+                        <input type="date" name="fecha" value="{{ datos.fecha or '' }}" required>
+                    </div>
+                    <div>
+                        <label>Hora Inicio (HH:MM):</label>
+                        <input type="time" name="hora_inicio" value="{{ datos.hora_inicio or '07:30' }}" required>
+                    </div>
+                    <div>
+                        <label>Hora Fin (HH:MM):</label>
+                        <input type="time" name="hora_fin" value="{{ datos.hora_fin or '09:00' }}" required>
+                    </div>
+                    <div>
+                        <label>Capacidad Mínima:</label>
+                        <input type="number" name="capacidad" value="{{ datos.capacidad or 30 }}" min="1" required>
+                    </div>
+                    <div>
+                        <label>Tipo de Aula:</label>
+                        <select name="tipo">
+                            <option value="Dinamica" {% if datos.tipo == 'Dinamica' %}selected{% endif %}>Dinamica</option>
+                            <option value="Tradicional" {% if datos.tipo == 'Tradicional' %}selected{% endif %}>Tradicional</option>
+                            <option value="Laboratorio" {% if datos.tipo == 'Laboratorio' %}selected{% endif %}>Laboratorio</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-block">Buscar Disponibilidad Real</button>
+            </form>
+        </div>
+
+        {% if busqueda_realizada %}
+        <div class="card results-card">
+            <h3>📊 Resultados de la Búsqueda</h3>
+            {% if resultados %}
+                <table class="tabla-aulas">
+                    <thead>
+                        <tr>
+                            <th>Aula</th>
+                            <th>Capacidad</th>
+                            <th>Tipo</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for aula in resultados %}
+                        <tr>
+                            <td><strong>🏫 Aula {{ aula.aula }}</strong></td>
+                            <td>{{ aula.capacidad }} asientos</td>
+                            <td><span class="badge">{{ aula.tipo }}</span></td>
+                            <td>
+                                <a href="{{ url_for('reservar', aula=aula.aula, fecha=datos.fecha, hora_inicio=datos.hora_inicio, hora_fin=datos.hora_fin) }}" class="btn-action">
+                                    Reservar Aula
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="no-results">❌ No hay aulas disponibles que cumplan todos los requisitos en ese horario.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
