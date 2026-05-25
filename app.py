@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 
 app = Flask(__name__)
 # Una clave secreta para poder mostrar los mensajes de alerta (flash) en las pantallas
-app.secret_key = 'tu_clave_secreta_universitaria'
+app.secret_key = 'prueba123
 
 HORAS_MAESTRAS = [
     "07:30-08:15", "08:15-09:00", "09:15-10:00", "10:00-10:45",
@@ -139,9 +139,9 @@ def reservar():
                 VALUES (?, ?, ?, ?, ?)
             """, registros)
             conexion.commit()
-            flash(f"🎉 ¡Aula {aula} reservada exitosamente por el periodo seleccionado!", "success")
+            flash(f"¡Aula {aula} reservada exitosamente por el periodo seleccionado!", "success")
         except Exception as e:
-            flash(f"❌ Error al guardar la reserva: {e}", "danger")
+            flash(f"Error al guardar la reserva: {e}", "danger")
         finally:
             conexion.close()
 
